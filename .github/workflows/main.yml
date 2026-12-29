@@ -12,8 +12,9 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018"
-      - run: chmod +x gradlew && ./gradlew :TMessagesProj_AppStandalone:assembleAfatStandalone
+      - run: mkdir -p TMessagesProj/config && keytool -genkeypair -keystore TMessagesProj/config/release.keystore -storepass testpass123 -keypass testpass123 -alias test -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Test"
+      - run: chmod +x gradlew && ./gradlew :TMessagesProj_AppStandalone:assembleAfatStandalone -PRELEASE_STORE_PASSWORD=testpass123 -PRELEASE_KEY_PASSWORD=testpass123 -PRELEASE_KEY_ALIAS=test -Pandroid.injected.build.abi=arm64-v8a -Pandroid.injected.testOnly=false
       - uses: actions/upload-artifact@v4
         with:
           name: apk
-          path: TMessagesProj_AppStandalone/build/outputs/apk/**/*.apk
+          path: TMessagesProj_AppStandalone/build/**/*.apk
