@@ -67,18 +67,18 @@ public class OwpengramServers {
         customServersChangedListeners.remove(listener);
     }
 
-    private static final String DEFAULT_HOST = "57.128.193.50";
+    private static final String DEFAULT_HOST = "2.26.81.91";
     private static final int    DEFAULT_PORT = 2398;
 
     // OwpenGram's own production server RSA key.
     static final String OWPENGRAM_RSA_KEY =
         "-----BEGIN RSA PUBLIC KEY-----\n" +
-        "MIIBCgKCAQEAxUi0fsjiop7kTI+c+ATHwIs+XPcircj9WL/tNASH45/phiIvxhPU\n" +
-        "z4T6OgUfDVpQEC8SWCuq77aZAhnpZ0rfQ+h6vEv7X970wIAPT/hbyzekyWEFmH5Q\n" +
-        "RxSPrOMKF/V0wuTOVJcoHZW5r5cK7xsVe/otdYdOgt67kITS7pqoO1BlstRuOEHL\n" +
-        "jhaJ/40dXocrWpDQlJP2TZFwk5JF1Pbx/2mLr/asQapc/qbQP82b+iDLW8QIBT0f\n" +
-        "+xi4Js4k7Qo9kZSuUHUCDzmJt6Z0USBxxp/tSZRVjWRaT9ORDrdyfb/mKFSt9BtC\n" +
-        "B5VRJ1e0q7P/9/w21T0p9uV3eNXhnPnLFQIDAQAB\n" +
+        "MIIBCgKCAQEA5q4HE/+qMLQj+a96Mx8gnjRHSUUIvBJiI7PizB/S9FWLISV7tfdq\n" +
+        "S46K2FrgYnRNjuTWKl1JpMPIg98y7eszQIZl31qgaeJwYRFrBLfOF4tFregiM7pz\n" +
+        "vFkmkZMRf6P+wQO3MNQZ3N7i13lVDoooSsV83iH0i66rwEDmCngU606Gw0r4oKpz\n" +
+        "QweUkCc0DQSDIcRsV4rOa2tyrpavmxw/HKRtSxPvA6GEb0mbY+rJcAQDNrLsbX9M\n" +
+        "w2mB0ca42whYnDnLF8gA9EKg0jiYMsy+jf/wooOQDhlAyWA+c3T/WuTQ8A4sdpGJ\n" +
+        "zEo8We+/rJRcnrxvQepW+PVVtyY7RPnP3wIDAQAB\n" +
         "-----END RSA PUBLIC KEY-----";
     // fingerprint == 0 -> native layer derives it from the PEM (see ConnectionsManager::applyServerConfig).
     static final long OWPENGRAM_RSA_FINGERPRINT = 0;
@@ -100,14 +100,14 @@ public class OwpengramServers {
     public static OwpengramServer owpengramServer() {
         OwpengramServer s = new OwpengramServer();
         s.id                 = ID_OWPENGRAM;
-        s.name               = "OwpenGram";
-        s.description        = "This is a test OwpenGram server.";
+        s.name               = "MalboroGram";
+        s.description        = "MalboroGram server.";
         s.host               = DEFAULT_HOST;
         s.port               = DEFAULT_PORT;
         s.isOfficial         = true;
         s.isTelegram         = false;
         s.multiDc            = false;
-        s.mainDcId           = 1;
+        s.mainDcId           = 2;
         s.rsaPublicKey       = OWPENGRAM_RSA_KEY;
         s.rsaKeyFingerprint  = OWPENGRAM_RSA_FINGERPRINT;
         // Whatever the operator has since set on the server itself wins over
@@ -137,9 +137,8 @@ public class OwpengramServers {
 
     public static List<OwpengramServer> listServers() {
         List<OwpengramServer> result = new ArrayList<>();
-        // OwpenGram first, Telegram second, then the user's own servers.
+        // MalboroGram first, then the user's own servers.
         result.add(owpengramServer());
-        result.add(telegramServer());
         result.addAll(loadCustomServers());
         return result;
     }
